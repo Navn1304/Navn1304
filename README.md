@@ -4,13 +4,13 @@
 
 I first got into programming through Python in school. I'm now in my final year of B.Tech Computer Science and Engineering at **VIT Chennai**, specializing in **AI and Machine Learning**.
 
-Fantasy Premier League is one of my favorite projects because it brings Python and football together around a question I actually care about: who should make the squad? I'm building on that interest by getting more hands-on with Python, exploring how to evaluate predictions, and learning how to explain what a model is uncertain about.
+One of the projects I'm proudest of started with a question I actually cared about: who should make my Fantasy Premier League squad? I contributed modeling notebooks to an FPL analytics dashboard, and I'm using that interest to get more hands-on with Python and learn how to evaluate predictions.
 
 ## Spotlight · Fantasy Premier League Analytics Hub
 
 [Explore the FPL Analytics Hub →](https://github.com/Navn1304/Fantasy_Premier_League_Analytics_Hub)
 
-An FPL dashboard that compares players, predicts points, and uses those predictions to build a squad within the £100m budget.
+The dashboard compares players, predicts points, and builds a squad within the £100m budget. I added [a notebook exploring data distributions and model grid search](https://github.com/Navn1304/Fantasy_Premier_League_Analytics_Hub/blob/main/data_distribution_and_model_gridsearch.ipynb) to my fork of the [original dashboard](https://github.com/Dragonballsuper-1995/Fantasy_Premier_League_Analytics_Hub).
 
 `Player and fixture data` → `Points predictions` → `Squad recommendations`
 
