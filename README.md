@@ -1,4 +1,4 @@
-![Naveenkrishna H · VIT Chennai CSE · Exploring applied ML with Python. The chart illustrates an estimate and its uncertainty band.](assets/profile-banner.svg)
+![Naveenkrishna H · CSE, AI and ML at VIT Chennai · From Python class to football analytics](assets/profile-banner.svg)
 
 ## About me
 
@@ -6,7 +6,11 @@ I first got into programming through Python in school. I'm now in my final year 
 
 One of the projects I'm proudest of started with a question I actually cared about: who should make my Fantasy Premier League squad? I contributed modeling notebooks to an FPL analytics dashboard, and I'm using that interest to get more hands-on with Python and learn how to evaluate predictions.
 
-## Spotlight · Fantasy Premier League Analytics Hub
+[![Play Pick your XI, a £70m Fantasy Premier League lineup puzzle](assets/play-xi.svg)](https://navn1304.github.io/Navn1304/)
+
+[**Play Pick your XI →**](https://navn1304.github.io/Navn1304/) · Pick a 3–4–3 lineup and see how close your projected score comes to the best possible XI.
+
+## Fantasy Premier League Analytics Hub
 
 [Explore the FPL Analytics Hub →](https://github.com/Navn1304/Fantasy_Premier_League_Analytics_Hub)
 
