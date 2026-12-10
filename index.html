@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a24">
+<title>Pick Your XI · Naveenkrishna H</title>
+<style>
+:root{color-scheme:light;--ink:#142e26;--muted:#44584c;--paper:#f8f8e9;--accent:#d9fa75;--border:#cbd5b9}
+*{box-sizing:border-box} body{margin:0;background:#e8edda;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+a{color:inherit} button{font:inherit;cursor:pointer} :focus-visible{outline:3px solid #a34b29;outline-offset:3px}
+main{max-width:960px;margin:auto;padding:28px 20px 56px} header{background:#102a24;color:#f8f8e9;border-radius:24px;padding:clamp(26px,6vw,56px);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;width:55%;height:170%;right:-14%;top:-37%;border:2px solid #426453;border-radius:50%;pointer-events:none}
+header a{color:#d9fa75} h1{font-size:clamp(3rem,10vw,6.8rem);line-height:.92;letter-spacing:-.08em;margin:32px 0 16px} header p{max-width:44ch;margin-bottom:0}
+.bar{position:sticky;top:8px;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.35rem;background:var(--paper);border:1px solid var(--border);border-radius:16px;padding:12px 16px;margin:18px 0 8px}
+.stat{font-variant-numeric:tabular-nums}.stat strong{display:block}.stat span{color:var(--muted);font-size:.8rem}
+.actions{display:flex;gap:8px;margin-left:auto}.actions button{border:1px solid #597353;border-radius:999px;padding:.45rem .9rem;background:transparent;color:var(--ink);font-weight:650}.actions button:first-child{background:var(--accent)}
+#feedback{min-height:3em;margin:8px 0;color:var(--muted)}.groups{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+fieldset{min-width:0;border:1px solid var(--border);border-radius:16px;background:var(--paper);margin:0;padding:12px}
+legend{padding:0 7px;font-weight:750}.player{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:8px;margin:3px 0;border:1px solid transparent;border-radius:10px;cursor:pointer}.player:hover,.player:has(:checked){background:#e7f3bd;border-color:#b8c88c}.player input{width:18px;height:18px;accent-color:#305d38;margin:0}
+.player small{display:block;color:var(--muted)}.points{font-weight:700;font-variant-numeric:tabular-nums}footer{margin-top:18px;color:var(--muted);font-size:.9rem}
+@media(max-width:580px){.groups{grid-template-columns:1fr}.actions{margin-left:0}.bar{column-gap:1rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="https://github.com/Navn1304">← Naveenkrishna’s GitHub</a>
+<h1>Pick your XI.</h1>
+<p>Build a 3–4–3 lineup under £70m. Try to get the highest projected score from this sample player pool.</p>
+</header>
+<div class="bar" aria-label="Squad totals">
+<div class="stat"><strong id="count">0 / 11</strong><span>Selected</span></div>
+<div class="stat"><strong id="budget">£70.0m</strong><span>Budget left</span></div>
+<div class="stat"><strong id="points">0</strong><span>Projected points</span></div>
+<div class="actions"><button id="check" type="button">Check XI</button><button id="reset" type="button">Reset</button></div>
+</div>
+<p id="feedback" role="status">Pick 1 goalkeeper, 3 defenders, 4 midfielders and 3 forwards.</p>
+<div id="groups" class="groups"></div>
+<footer>Fictional players and projections. Inspired by the <a href="https://github.com/Navn1304/Fantasy_Premier_League_Analytics_Hub">FPL Analytics Hub</a>.</footer>
+</main>
+<script>
+const groups = [
+  {name:"Goalkeeper", limit:1, players:[["Rae",9,4.1],["Silva",11,5.0],["Mills",13,6.0]]},
+  {name:"Defenders", limit:3, players:[["Chen",8,3.6],["Adebayo",9,4.0],["Kerr",10,4.5],["Iyer",12,5.4],["Ramírez",13,5.8],["Yusuf",15,6.8]]},
+  {name:"Midfielders", limit:4, players:[["Park",9,4.3],["Okafor",10,4.8],["Costa",12,5.6],["Singh",13,6.1],["Leung",15,6.8],["Rossi",17,7.6],["Amari",20,9.4]]},
+  {name:"Forwards", limit:3, players:[["Reed",10,4.7],["Sato",12,5.5],["Mensah",14,6.4],["Alves",17,7.8],["Khan",20,9.1],["Santos",22,9.8]]}
+];
+const budget = 140;
+const dollars = cost => "£" + (cost / 2).toFixed(1) + "m";
+const feedback = document.getElementById("feedback");
+const selected = new Set();
+function totals() {
+  const players = [...selected];
+  return {cost:players.reduce((sum,p)=>sum+p.cost,0), score:players.reduce((sum,p)=>sum+p.score,0)};
+}
+function render() {
+  const {cost, score} = totals();
+  document.getElementById("count").textContent = selected.size + " / 11";
+  document.getElementById("budget").textContent = dollars(budget-cost);
+  document.getElementById("points").textContent = score ? score.toFixed(1) : "0";
+  for (const group of groups) {
+    const count = [...selected].filter(p=>p.group===group).length;
+    group.legend.textContent = group.name + " · " + count + " / " + group.limit;
+  }
+}
+for (const group of groups) {
+  const field = document.createElement("fieldset");
+  group.legend = field.appendChild(document.createElement("legend"));
+  for (const [name,cost,score] of group.players) {
+    const player = {cost,score,group};
+    const label = document.createElement("label");
+    label.className = "player";
+    const input = label.appendChild(document.createElement("input"));
+    input.type = "checkbox";
+    const info = label.appendChild(document.createElement("span"));
+    info.append(name);
+    info.appendChild(document.createElement("small")).textContent = dollars(cost);
+    const points = label.appendChild(document.createElement("span"));
+    points.className = "points";
+    points.textContent = score.toFixed(1) + " pts";
+    input.addEventListener("change", () => {
+      if (!input.checked) {
+        selected.delete(player);
+      } else if ([...selected].filter(p=>p.group===group).length >= group.limit) {
+        input.checked = false;
+        feedback.textContent = "Remove a player from this position before adding another.";
+        return;
+      } else if (totals().cost + cost > budget) {
+        input.checked = false;
+        feedback.textContent = name + " would take your squad over budget.";
+        return;
+      } else {
+        selected.add(player);
+      }
+      feedback.textContent = "";
+      render();
+    });
+    field.append(label);
+  }
+  document.getElementById("groups").append(field);
+}
+let squads = [{cost:0,score:0}];
+for (const group of groups) {
+  const picks = [{cost:0, score:0,count:0}];
+  for (const [,cost,score] of group.players) {
+    picks.push(...picks.filter(p=>p.count<group.limit).map(p=>({cost:p.cost+cost,score:p.score+score,count:p.count+1})));
+  }
+  const bestByCost = new Map();
+  for (const base of squads) {
+    for (const pick of picks.filter(p=>p.count===group.limit)) {
+      const cost = base.cost+pick.cost;
+      const score = base.score+pick.score;
+      if(cost<=budget && score>(bestByCost.get(cost)??-1)) bestByCost.set(cost,score);
+    }
+  }
+  squads = Array.from(bestByCost, ([cost,score])=>({cost,score}));
+}
+const best = Math.max(...squads.map(s=>s.score));
+document.getElementById("check").onclick = () => {
+  const missing = 11-selected.size;
+  const gap = best-totals().score;
+  feedback.textContent = missing ? "Pick " + missing + " more " + (missing===1?"player.":"players.") :
+    gap < 0.05 ? "You found an optimal XI. " + best.toFixed(1) + " projected points!" :
+    "Valid XI! You’re " + gap.toFixed(1) + " projected points below the best possible lineup.";
+};
+document.getElementById("reset").onclick = () => {
+  selected.clear();
+  document.querySelectorAll("input").forEach(input=>{input.checked=false});
+  feedback.textContent = "Squad cleared.";
+  render();
+};
+render();
+</script>
+</body>
+</html>
