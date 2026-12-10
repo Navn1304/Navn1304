@@ -1,27 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="288" viewBox="0 0 960 288" role="img" aria-labelledby="title desc">
-  <title id="title">Naveenkrishna H · Applied machine learning</title>
-  <desc id="desc">A dark navy banner with an illustrative estimate and uncertainty band.</desc>
-  <defs>
-    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101b32"/><stop offset="1" stop-color="#132c3b"/></linearGradient>
-    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#9eb5cf" stroke-opacity=".10"/></pattern>
-    <linearGradient id="band" x2="0" y2="1"><stop stop-color="#63e6c6" stop-opacity=".38"/><stop offset="1" stop-color="#63e6c6" stop-opacity=".08"/></linearGradient>
-    <clipPath id="frame"><rect width="960" height="288" rx="18"/></clipPath>
-  </defs>
-  <g clip-path="url(#frame)">
-    <path fill="url(#bg)" d="M0 0h960v288H0z"/>
-    <path fill="url(#grid)" d="M0 0h960v288H0z"/>
-    <rect x="44" y="49" width="3" height="165" rx="1.5" fill="#72e7cb"/>
-    <text x="66" y="81" fill="#89edd5" font-family="monospace" font-size="21" font-weight="700" letter-spacing="2">VIT CHENNAI / CSE</text>
-    <text x="64" y="151" fill="#f4f8ff" font-family="sans-serif" font-size="53" font-weight="700">Naveenkrishna H</text>
-    <text x="66" y="197" fill="#cbd8e9" font-family="sans-serif" font-size="25">Exploring applied ML with Python</text>
-    <g transform="translate(595 48)">
-      <rect width="321" height="192" rx="12" fill="#101c30" stroke="#385067"/>
-      <text x="21" y="32" fill="#d1dceb" font-family="monospace" font-size="16">ESTIMATE + UNCERTAINTY</text>
-      <path d="M23 62H298M23 100H298M23 138H298" stroke="#2a4056"/>
-      <path d="M24 124 C66 128 77 75 119 84 S175 112 211 73 S258 68 297 46 L297 94 C257 121 246 104 212 128 S159 145 119 129 S67 163 24 160Z" fill="url(#band)"/>
-      <path d="M24 143 C66 146 77 100 119 107 S175 128 211 100 S258 93 297 70" fill="none" stroke="#79eed0" stroke-width="3" stroke-linecap="round"/>
-      <circle cx="297" cy="70" r="4" fill="#79eed0"/>
-      <text x="23" y="175" fill="#aebfd4" font-family="monospace" font-size="13">Illustrative model output</text>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="264" viewBox="0 0 960 264">
+<title>Naveenkrishna H — Computing, Python and football analytics</title>
+<defs>
+  <pattern id="stripes" width="62" height="264" patternUnits="userSpaceOnUse"><path fill="#193a2e" d="M0 0h31v264H0z"/></pattern>
+  <clipPath id="rounded"><rect width="960" height="264" rx="24"/></clipPath>
+</defs>
+<g clip-path="url(#rounded)">
+  <path fill="#102a24" d="M0 0h960v264H0z"/>
+  <path fill="url(#stripes)" d="M632 0h328v264H632z"/>
+  <g fill="none" stroke="#88aa83" stroke-opacity=".66" stroke-width="2">
+    <path d="M646 20h292v224H646zM790 20v224M646 77h51v110h-51m292-110h-51v110h51M646 108h19v48h-19m292-48h-19v48h19"/>
+    <circle cx="790" cy="132" r="35"/>
+    <path d="M697 107a29 29 0 0 1 0 50m190-50a29 29 0 0 0 0 50"/>
   </g>
+  <path d="m681 177 63-43 54 18 47-58 57-19" fill="none" stroke="#d9fa75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#d9fa75" stroke="#102a24" stroke-width="2"><circle cx="681" cy="177" r="5"/><circle cx="744" cy="134" r="5"/><circle cx="798" cy="152" r="5"/><circle cx="845" cy="94" r="5"/><circle cx="902" cy="75" r="6"/></g>
+  <text x="48" y="70" fill="#d9fa75" font-family="monospace" font-size="20" font-weight="bold" letter-spacing="2">CSE · AI &amp; ML / VIT CHENNAI</text>
+  <text x="45" y="139" fill="#fffcef" font-family="sans-serif" font-weight="bold" font-size="59" letter-spacing="-2">Naveenkrishna H</text>
+  <text x="48" y="187" fill="#d6e6d5" font-family="sans-serif" font-size="25">From Python class to football analytics</text>
+</g>
 </svg>
